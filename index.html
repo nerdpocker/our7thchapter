@@ -622,13 +622,13 @@ var code='',kp=$('#kp'),dots=document.querySelectorAll('#dots i');
   var b=document.createElement('button');b.className='g'+(k===''?' z':'')+(k==='⌫'?' bk':'');b.textContent=k;
   b.onclick=function(){press(k)};kp.appendChild(b)});
 addEventListener('keydown',function(e){if(!document.body.classList.contains('lk'))return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫')});
-function press(k){if(k==='')return;startBgm();if(k==='⌫')code=code.slice(0,-1);else if(code.length<4)code+=k;
+function press(k){if(k==='')return;if(k==='⌫')code=code.slice(0,-1);else if(code.length<4)code+=k;
   dots.forEach(function(d,i){d.classList.toggle('f',i<code.length)});
-  if(code.length===4)setTimeout(check,250)}
+  if(code.length===4){if(code===PASS)startBgm();setTimeout(check,250)}}
 function check(){
   if(code===PASS){$('#lock').classList.add('up');setTimeout(function(){$('#lock').classList.add('hidden');intro()},900)}
   else{var d=$('#dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');
-    $('#err').textContent='Wrong password, try again';code='';dots.forEach(function(x){x.classList.remove('f')})}
+    $('#err').textContent='Wrong password, try again 🥺';code='';dots.forEach(function(x){x.classList.remove('f')})}
 }
 $('#hb').onclick=function(){$('#hint').classList.remove('hidden')};
 
@@ -640,7 +640,7 @@ document.querySelectorAll('.x').forEach(function(x){x.onclick=function(){x.close
 /* album: loads photo1, photo2, ... from the same folder as index.html */
 var EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
 function mkFrame(k,src){var l=document.createElement('label');l.className='ph g';var n=(k<10?'0':'')+k;
-  l.innerHTML=(src?'<img alt="Photo '+k+'" decoding="async" src="'+src+'">':'<span class="pl">+</span><span>tap to add a photo</span><input type="file" accept="image/*" class="hidden">')+'<div class="cp">'+n+'</div>';
+  l.innerHTML=(src?'<img alt="Photo '+k+'" decoding="async" src="'+src+'">':'<span class="pl">+</span><span>tap to add a photo</span><input type="file" accept="image/*" class="hidden">')+'<div class="cp">memory #'+n+'</div>';
   var inp=l.querySelector('input');
   if(inp)inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var im=document.createElement('img');im.alt='Photo '+k;im.src=URL.createObjectURL(f);l.insertBefore(im,l.firstChild);burst(14)};
   $('#car').appendChild(l)}
