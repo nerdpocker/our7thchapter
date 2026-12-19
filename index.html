@@ -640,7 +640,7 @@ document.querySelectorAll('.x').forEach(function(x){x.onclick=function(){x.close
 /* album: loads photo1, photo2, ... from the same folder as index.html */
 var EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
 function mkFrame(k,src){var l=document.createElement('label');l.className='ph g';var n=(k<10?'0':'')+k;
-  l.innerHTML=(src?'<img alt="Photo '+k+'" decoding="async" src="'+src+'">':'<span class="pl">+</span><span>tap to add a photo</span><input type="file" accept="image/*" class="hidden">')+'<div class="cp">memory #'+n+'</div>';
+  l.innerHTML=(src?'<img alt="Photo '+k+'" decoding="async" src="'+src+'">':'<span class="pl">+</span><span>tap to add a photo</span><input type="file" accept="image/*" class="hidden">')+'<div class="cp">'+n+'</div>';
   var inp=l.querySelector('input');
   if(inp)inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var im=document.createElement('img');im.alt='Photo '+k;im.src=URL.createObjectURL(f);l.insertBefore(im,l.firstChild);burst(14)};
   $('#car').appendChild(l)}
