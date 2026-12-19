@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>07 · Happy Mensiversary</title>
+<title>Happy 7th Mensiversary</title>
 <meta name="claude:search" content="A 7th-mensiversary surprise website in an elegant dark style: deep maroon background with rose-pink accents, large film-poster serif type, thin lines and a little grain. A minimal lock screen with a round keypad, then a home page of illustrated menu cards: a heart-catching mini game, a photo album carousel, a song playlist with Spotify players, and a letter in an envelope. Feels like an anniversary gift app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -628,19 +628,19 @@ function press(k){if(k==='')return;startBgm();if(k==='⌫')code=code.slice(0,-1)
 function check(){
   if(code===PASS){$('#lock').classList.add('up');setTimeout(function(){$('#lock').classList.add('hidden');intro()},900)}
   else{var d=$('#dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');
-    $('#err').textContent='Wrong password, try again 🥺';code='';dots.forEach(function(x){x.classList.remove('f')})}
+    $('#err').textContent='Wrong password, try again';code='';dots.forEach(function(x){x.classList.remove('f')})}
 }
 $('#hb').onclick=function(){$('#hint').classList.remove('hidden')};
 
 /* sheets */
-document.querySelectorAll('.mn').forEach(function(t){t.onclick=function(){var s=document.getElementById(t.dataset.s);s.classList.add('o');s.scrollTop=0;document.body.style.overflow='hidden';if(t.dataset.s==='game')gameOpen();if(t.dataset.s==='music'){buildSongs();if(!bg.paused){BG.resume=true;bg.pause()}}setTimeout(obs,300)}});
+document.querySelectorAll('.mn').forEach(function(t){t.onclick=function(){var s=document.getElementById(t.dataset.s);s.classList.add('o');s.scrollTop=0;document.body.style.overflow='hidden';if(t.dataset.s==='game')gameOpen();if(t.dataset.s==='music'){buildSongs();}setTimeout(obs,300)}});
 document.querySelectorAll('.x').forEach(function(x){x.onclick=function(){x.closest('.sh').classList.remove('o');document.body.style.overflow='';G.run=false}});
 
 
 /* album: loads photo1, photo2, ... from the same folder as index.html */
 var EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
 function mkFrame(k,src){var l=document.createElement('label');l.className='ph g';var n=(k<10?'0':'')+k;
-  l.innerHTML=(src?'<img alt="Photo '+k+'" decoding="async" src="'+src+'">':'<span class="pl">+</span><span>tap to add a photo</span><input type="file" accept="image/*" class="hidden">')+'<div class="cp">memory #'+n+'</div>';
+  l.innerHTML=(src?'<img alt="Photo '+k+'" decoding="async" src="'+src+'">':'<span class="pl">+</span><span>tap to add a photo</span><input type="file" accept="image/*" class="hidden">')+'<div class="cp">'+n+'</div>';
   var inp=l.querySelector('input');
   if(inp)inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var im=document.createElement('img');im.alt='Photo '+k;im.src=URL.createObjectURL(f);l.insertBefore(im,l.firstChild);burst(14)};
   $('#car').appendChild(l)}
@@ -762,7 +762,6 @@ bg.src='onecallaway.mp3';BG.ready=true;
 $('#bgm').onclick=function(){if(bg.paused){BG.user=false;BG.want=true;tryPlay()}else{BG.user=true;bg.pause()}};
 function startBgm(){BG.want=true;tryPlay()}
 
-$('#music .x').addEventListener('click',function(){if(BG.resume){BG.resume=false;tryPlay()}});
 
 /* smoothness: stop painting the home page behind an open sheet */
 document.querySelectorAll('.mn').forEach(function(t){t.addEventListener('click',function(){setTimeout(function(){if(document.querySelector('.sh.o'))document.body.classList.add('so')},560)})});
