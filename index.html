@@ -480,6 +480,27 @@ body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opac
 /* spotify embeds */
 .spw{margin-bottom:12px;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.4);background:#181818;min-height:152px;transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .spw iframe{display:block;width:100%;height:152px;border:0;color-scheme:normal}
+
+/* in-page song player */
+.sn{display:grid;grid-template-columns:64px 1fr 46px;gap:6px 14px;align-items:center;padding:12px 14px;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(255,190,215,.1),rgba(255,190,215,.03));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.sn.on{border-color:var(--rose);box-shadow:0 0 30px rgba(244,120,160,.25)}
+.sn .cv3{width:64px;height:64px;border-radius:10px;background-size:cover;background-position:center;box-shadow:0 6px 16px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9);font-size:1.5rem}
+.sn .tx3{min-width:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.sn b{display:block;font-weight:600;font-size:.98rem;line-height:1.25;color:var(--cream)}
+.sn small{display:block;margin-top:2px;font-size:.82rem;color:var(--mut)}
+.pb2{width:46px;height:46px;border-radius:50%;border:0;padding:0;background:var(--rose);position:relative;transition:transform .2s,opacity .3s}
+.pb2:not(:disabled):hover{transform:scale(1.08)}
+.pb2:disabled{opacity:.3;cursor:default}
+.pb2::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #2a0914}
+.sn.on .pb2::before{box-sizing:border-box;width:14px;height:16px;border:0;border-left:4px solid #2a0914;border-right:4px solid #2a0914;transform:translate(-50%,-50%)}
+.sn .pr{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:4px}
+.sn .br{flex:1;height:5px;border-radius:5px;background:var(--line);cursor:pointer;position:relative}
+.sn .br::after{content:'';position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.sn .br i{display:block;height:100%;width:0;border-radius:5px;background:var(--rose)}
+.sn .tm{font:.68rem system-ui,sans-serif;color:var(--mut);min-width:2.8em;text-align:right;letter-spacing:.04em}
+/* game toast */
+#game .ts{left:14px;right:14px;top:14px;display:flex;align-items:center;gap:12px;padding:11px 18px 11px 12px;border-radius:18px;background:rgba(32,6,18,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(244,182,200,.45);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(244,120,160,.2);color:#fff2f6;font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:1.22rem;line-height:1.25;text-align:left}
+#game .ts em{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--rose);color:#2a0914;font:600 .85rem/1 system-ui,sans-serif}
 </style>
 </head>
 <body class="lk">
@@ -527,7 +548,7 @@ body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opac
     <div class="wv" id="wv"></div><div id="sl"></div><p class="hs ui" style="margin-top:18px;letter-spacing:.08em;text-transform:none">log in to Spotify in this browser to play full songs</p></div></section>
 
 <section class="sh" id="letter"><div class="hd"><span class="ui">Letter</span><button class="x g ui" aria-label="Close">✕</button></div>
-  <div class="in lt"><div class="evl" id="evl"><div class="ev" id="ev"><div class="pp sc">For you <span class="hr">♥︎</span></div><i class="fr"></i><i class="fl"></i><span class="hr">♥︎</span></div><p class="ui" style="color:var(--mut);font-size:.9rem">tap the envelope to open</p></div><div class="lc hidden" id="lc"><div class="seal">♥︎</div>
+  <div class="in lt"><div class="evl" id="evl"><div class="ev" id="ev"><div class="pp sc">For you</div><i class="fr"></i><i class="fl"></i><span class="hr">♥︎</span></div><p class="ui" style="color:var(--mut);font-size:.9rem">tap the envelope to open</p></div><div class="lc hidden" id="lc"><div class="seal">♥︎</div>
     <p class="hl sc rv">Happy 7th Mensiversary, sayang.</p>
     <p class="rv">Thank you for all the beautiful memories we have shared. Thank you for being a part of my life and my everyday days. Thank you for understanding me, even when I'm sometimes difficult to understand. Thank you for being the reason I can still feel happy when my days aren't going well. Thank you for continuing to choose to stay by my side every single day. I'm grateful for everything about you.</p>
     <p class="rv">Thank you for everything we've been through, for every bit of warmth, happiness, silliness, and laughter you bring, even the simplest little things about you that always mean so much to me.</p>
@@ -613,7 +634,7 @@ function hitIt(o){
   if(o.b){G.lives--;spark(o.x,o.y,10,'#7a1236');var w=$('#gw');w.classList.remove('hit');void w.offsetWidth;w.classList.add('hit');hud();
     if(G.lives<=0){G.run=false;ov('Oh no, heartbroken','Don\'t worry, the reasons you collected are safe','Try again',start)}return}
   spark(o.x,o.y,18,'#ff7fa6');(G.fl=G.fl||[]).push({x:o.x,y:o.y,t:performance.now()});G.got++;var d=rl.children[G.got-1];d.classList.add('u');d.querySelector('span').textContent=reasons[G.got-1];
-  var t=$('#ts');t.textContent=G.got+'. '+reasons[G.got-1];t.classList.remove('s');void t.offsetWidth;t.classList.add('s');hud();
+  var t=$('#ts');t.innerHTML='<em></em><span></span>';t.firstChild.textContent=G.got;t.lastChild.textContent=reasons[G.got-1];t.classList.remove('s');void t.offsetWidth;t.classList.add('s');hud();
   if(G.got>=10)setTimeout(win,900);else if(G.got===5&&G.lv===1)setTimeout(lvl2intro,900)}
 function loop(t){if(!G.run)return;var dt=Math.min((t-G.last)/1000,.05);G.last=t;
   G.x+=(G.tx-G.x)*Math.min(1,dt*14);G.sp-=dt;
