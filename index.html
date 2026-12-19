@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffe8ef;--ink:#55091f;--mut:#a64a69;--gl:rgba(255,255,255,.55);--gb:rgba(255,255,255,.85);--ac:#7a1236;--on:#fff4f7;--b1:#ff9fbd;--b2:#ffd0de;--b3:#c2386b;--sh:rgba(122,18,54,.16);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -16,7 +16,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Playfair Display',Georgia,serif;line-height:1.6;overflow-x:hidden}
 body.lk{overflow:hidden}
-.sc{font-family:'Dancing Script',cursive,Georgia,serif}
+.sc{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500}
 .ui{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 .hidden{display:none!important}
@@ -57,7 +57,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero h1{font-size:clamp(2.4rem,10vw,4rem);margin:0;line-height:1.1;color:var(--ac)}
 .hero p.s{margin:12px 0 0;color:var(--mut);font-style:italic;font-size:1.05rem}
 .cue{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);animation:cue 2s infinite}
-.cue::after{content:'↓';display:block;font-size:1.2rem;letter-spacing:0}
 @keyframes cue{50%{transform:translateY(8px)}}
 
 /* TILES */
@@ -215,7 +214,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a0d25,#1c050f 70%) fixed}
 .in h2{font-size:2.7rem;background:linear-gradient(90deg,#fff,var(--b1));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,120,170,.5))}
 .car{perspective:900px}
 .ph{transition:transform .25s,opacity .25s}
-.lt p.rv:nth-of-type(2)::first-letter{font-size:3.4rem;float:left;line-height:.85;padding:4px 8px 0 0;color:var(--b1);font-family:'Dancing Script',cursive}
+.lt p.rv:nth-of-type(2)::first-letter{font-size:3.4rem;float:left;line-height:.85;padding:4px 8px 0 0;color:var(--b1);font-family:'Playfair Display',Georgia,serif;font-style:italic}
 .lt p{color:#ffeaf1}
 .sg{box-shadow:0 0 0 rgba(255,120,170,0);transition:.3s}.sg:hover{box-shadow:0 0 24px rgba(255,120,170,.35);border-color:var(--b1)}
 
@@ -407,9 +406,7 @@ body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opac
 .mn small{letter-spacing:.3em;text-transform:uppercase;font-size:.58rem;color:var(--mut)}
 .mn b{font-size:1.7rem;font-style:italic;font-weight:500;line-height:1.15;color:var(--cream)}
 .c2 b,.c3 b{font-size:1.3rem}
-.mn .ds{font-size:.76rem;color:var(--mut);padding-right:44px;line-height:1.35;margin-top:2px}
-.go{position:absolute;right:16px;bottom:16px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--rose);font-style:normal;transition:.3s}
-.mn:hover .go{background:var(--rose);color:#2a0914;border-color:var(--rose)}
+.mn .ds{font-size:.76rem;color:var(--mut);line-height:1.35;margin-top:2px}
 .art{position:absolute;top:14px;right:14px;width:96px;height:96px}
 .a1 i{position:absolute;font-style:normal;color:var(--rose);animation:fl 4s ease-in-out infinite}
 .a1 i:nth-child(1){left:6px;top:30px;font-size:1.1rem;opacity:.5}
@@ -466,7 +463,7 @@ body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opac
 .sky{padding-top:70px}
 .qt span{font-size:.66rem;letter-spacing:.5em}
 .qt p{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(2.1rem,9.4vw,2.7rem);line-height:1.15;letter-spacing:.01em;color:var(--cream);text-wrap:balance;text-shadow:0 0 40px rgba(244,120,160,.25)}
-.qt p em{font-family:'Dancing Script',cursive;font-style:normal;font-weight:600;font-size:1.3em;line-height:1;background:linear-gradient(180deg,#fff2f6,var(--rose) 60%,#d9638b);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em}
+.qt p em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:1.05em;line-height:1.1;background:linear-gradient(180deg,#fff2f6,var(--rose) 60%,#d9638b);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em}
 /* spotify-style song cards */
 #music .np,#music .wv{display:none}
 .sp{position:relative;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px;margin-bottom:12px;border-radius:14px;background:#181818;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .25s,background .25s,opacity .9s}
@@ -479,6 +476,10 @@ body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opac
 .sp .sv{display:block;margin-top:12px;font-style:normal;font-weight:600;font-size:.74rem;color:#fff}
 .sp .pb{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:#fff;color:#121212;display:flex;align-items:center;justify-content:center;font-size:.9rem;padding-left:3px;transition:transform .2s}
 .sp:hover .pb{transform:scale(1.08)}
+
+/* spotify embeds */
+.spw{margin-bottom:12px;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.4);background:#181818;min-height:152px;transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.spw iframe{display:block;width:100%;height:152px;border:0;color-scheme:normal}
 </style>
 </head>
 <body class="lk">
@@ -501,10 +502,10 @@ body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opac
   <blockquote class="qt rv"><span class="ui">our universe</span><p>seven months in, and my <em>universe</em> still revolves around you.</p></blockquote>
   <p class="rv ui sk">choose one to open</p>
   <div class="bn">
-    <button class="mn c1 rv" data-s="game"><span class="nm ui">01</span><div class="art a1"><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div><small class="ui">A little game</small><b>Why My Heart Chose You</b><span class="ds ui">catch every heart, unlock every reason</span><i class="go ui">↗</i></button>
-    <button class="mn c2 rv" data-s="album" style="transition-delay:.1s"><span class="nm ui">02</span><div class="art a2"><u></u><u></u><u></u></div><small class="ui">Album</small><b>Kept in Stardust</b><span class="ds ui">a gallery of the days we never want to lose</span><i class="go ui">↗</i></button>
-    <button class="mn c3 rv" data-s="music" style="transition-delay:.2s"><span class="nm ui">03</span><div class="art a3"><span class="vn"></span></div><small class="ui">Playlist</small><b>A Melody Called You</b><span class="ds ui">seven songs that sound like you</span><i class="go ui">↗</i></button>
-    <button class="mn c4 rv" data-s="letter" style="transition-delay:.3s"><span class="nm ui">04</span><div class="art a4"><span class="flp"></span><span class="hrt">♥</span></div><small class="ui">Letter</small><b>Dear, My Universe</b><span class="ds ui">everything I carry for you, written down</span><i class="go ui">↗</i></button>
+    <button class="mn c1 rv" data-s="game"><span class="nm ui">01</span><div class="art a1"><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div><small class="ui">A little game</small><b>Why My Heart Chose You</b><span class="ds ui">catch every heart, unlock every reason</span></button>
+    <button class="mn c2 rv" data-s="album" style="transition-delay:.1s"><span class="nm ui">02</span><div class="art a2"><u></u><u></u><u></u></div><small class="ui">Album</small><b>Kept in Stardust</b><span class="ds ui">a gallery of the days we never want to lose</span></button>
+    <button class="mn c3 rv" data-s="music" style="transition-delay:.2s"><span class="nm ui">03</span><div class="art a3"><span class="vn"></span></div><small class="ui">Playlist</small><b>A Melody Called You</b><span class="ds ui">seven songs that sound like you</span></button>
+    <button class="mn c4 rv" data-s="letter" style="transition-delay:.3s"><span class="nm ui">04</span><div class="art a4"><span class="flp"></span><span class="hrt">♥</span></div><small class="ui">Letter</small><b>Dear, My Universe</b><span class="ds ui">everything I carry for you, written down</span></button>
   </div>
   <p class="ft ui rv">made with <span class="hr">♥</span> for you</p>
 </main>
@@ -517,13 +518,13 @@ body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opac
     <div class="rh"><span class="ui">alasan yang sudah kamu kumpulkan</span><b class="ui" id="rc">0/10</b></div><div class="rl" id="rl"></div></div></section>
 
 <section class="sh" id="album"><div class="hd"><span class="ui">Album</span><button class="x g ui" aria-label="Tutup">✕</button></div>
-  <div class="in"><h2>Kept in Stardust</h2><p class="sb">geser, lalu tap bingkai untuk menambah foto</p><div class="car" id="car"></div><p class="hs ui">← geser →</p></div></section>
+  <div class="in"><h2>Kept in Stardust</h2><p class="sb">geser, lalu tap bingkai untuk menambah foto</p><div class="car" id="car"></div><p class="hs ui">geser</p></div></section>
 
 <section class="sh" id="music"><div class="hd"><span class="ui">Playlist</span><button class="x g ui" aria-label="Tutup">✕</button></div>
-  <div class="in"><h2>A Melody Called You</h2><p class="sb">tap a song to open it in Spotify</p>
+  <div class="in"><h2>A Melody Called You</h2><p class="sb">tekan play untuk mendengarkan langsung di sini</p>
     <div class="deck2"><div class="rec"><div class="lbl">💗</div></div><div class="arm"></div></div>
     <div class="np"><small class="ui">now playing</small><h3 class="sc" id="npt">pilih lagu di bawah</h3><span class="ui" id="npa">7 lagu untuk kita</span></div>
-    <div class="wv" id="wv"></div><div id="sl"></div></div></section>
+    <div class="wv" id="wv"></div><div id="sl"></div><p class="hs ui" style="margin-top:18px;letter-spacing:.08em;text-transform:none">login Spotify di browser ini untuk memutar lagu penuh</p></div></section>
 
 <section class="sh" id="letter"><div class="hd"><span class="ui">Letter</span><button class="x g ui" aria-label="Tutup">✕</button></div>
   <div class="in lt"><div class="evl" id="evl"><div class="ev" id="ev"><div class="pp sc">For you <span class="hr">♥</span></div><i class="fr"></i><i class="fl"></i><span class="hr">♥</span></div><p class="ui" style="color:var(--mut);font-size:.9rem">tap amplopnya untuk membuka</p></div><div class="lc hidden" id="lc"><div class="seal">♥</div>
@@ -539,7 +540,7 @@ body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opac
 <script>
 var PASS="0606",$=function(s){return document.querySelector(s)},W=innerWidth,H=innerHeight;
 var reasons=["Your little habits that never fail to make me go all soft.","Your smile that never fails to make me fall in love with you all over again every single day.","The sound of your laughter that always makes me happy.","The way you always care about me.","The way you always spoil me.","Your cheeky little ways of teasing me sometimes.","The way you always make me feel comfortable around you.","I love you simply because you're you, and no one else.","Your voice that always makes me happy whenever we talk.","Our silly late night conversations that always feel so funny and special."];
-var songs=[["Into You","Ariana Grande"],["As Long as You Love Me","Backstreet Boys"],["I Like Me Better","Lauv"],["Nothing's Gonna Change My Love for You","George Benson"],["Still Into You","Paramore"],["Infinity","Jaymes Young"],["Can't Take My Eyes Off You","Frankie Valli"]];
+var songs=[["Into You","Ariana Grande","76FZM38RC8XaAjJ77CVTNe"],["As Long as You Love Me","Backstreet Boys","00WvmRXTkPBZNhhRK3xfdy"],["I Like Me Better","Lauv","1wjzFQodRWrPcQ0AnYnvQ9"],["Nothing's Gonna Change My Love for You","George Benson","0vB4Vd6PtkJSEnWsmqATnZ"],["Still Into You","Paramore","585utNuLhZBzYYbmLL39O9"],["Infinity","Jaymes Young","1SOClUWhOi8vHZYMz3GluK"],["Can't Take My Eyes Off You","Frankie Valli","6ft9PAgNOjmZ2kFVP7LGqb"]];
 
 /* reveal on scroll */
 var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
@@ -569,7 +570,7 @@ function check(){
 $('#hb').onclick=function(){$('#hint').classList.remove('hidden')};
 
 /* sheets */
-document.querySelectorAll('.mn').forEach(function(t){t.onclick=function(){var s=document.getElementById(t.dataset.s);s.classList.add('o');s.scrollTop=0;document.body.style.overflow='hidden';if(t.dataset.s==='game')gameOpen();setTimeout(obs,300)}});
+document.querySelectorAll('.mn').forEach(function(t){t.onclick=function(){var s=document.getElementById(t.dataset.s);s.classList.add('o');s.scrollTop=0;document.body.style.overflow='hidden';if(t.dataset.s==='game')gameOpen();if(t.dataset.s==='music')buildSongs();setTimeout(obs,300)}});
 document.querySelectorAll('.x').forEach(function(x){x.onclick=function(){x.closest('.sh').classList.remove('o');document.body.style.overflow='';G.run=false}});
 
 
@@ -587,12 +588,12 @@ var found=0;
   else if(!found){for(var q=1;q<=6;q++)mkFrame(q)}
   else cf()})})(1);
 
-/* playlist */
-songs.forEach(function(s,i){
-  var a=document.createElement('a'),h=322+i*7;a.className='sp rv';a.style.transitionDelay=i*.07+'s';a.target='_blank';a.rel='noopener';
-  a.href='https://open.spotify.com/search/'+encodeURIComponent(s[0]+' '+s[1]);
-  a.innerHTML='<span class="cv2" style="background:linear-gradient(135deg,hsl('+h+',68%,64%),hsl('+(h+26)+',58%,26%))">♪</span><span class="tx"><b>'+s[0]+'</b><small>'+s[1]+'</small><em class="sv">Listen on Spotify</em></span><span class="pb">▶</span>';
-  $('#sl').appendChild(a)});
+/* playlist: Spotify embeds, built the first time the sheet opens */
+var spBuilt=false;
+function buildSongs(){if(spBuilt)return;spBuilt=true;
+  songs.forEach(function(s,i){var w=document.createElement('div');w.className='spw rv';w.style.transitionDelay=i*.07+'s';
+    w.innerHTML='<iframe title="'+s[0]+' - '+s[1]+'" src="https://open.spotify.com/embed/track/'+s[2]+'?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
+    $('#sl').appendChild(w)})}
 
 /* floating hearts */
 for(var q=0;q<14;q++){var h=document.createElement('span');h.className='fh';h.textContent=['💗','🌸','🤍'][q%3];h.style.cssText='left:'+Math.random()*100+'%;font-size:'+(12+Math.random()*16)+'px;animation-duration:'+(14+Math.random()*14)+'s;animation-delay:-'+Math.random()*20+'s';$('#bg').appendChild(h)}
