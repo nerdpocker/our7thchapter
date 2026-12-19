@@ -759,8 +759,15 @@ bg.onerror=function(){if(BG.fb)return;BG.fb=true;BG.ready=false;
 bg.onplay=function(){$('#bgm').classList.add('on')};
 bg.onpause=function(){$('#bgm').classList.remove('on')};
 bg.src='onecallaway.mp3';BG.ready=true;
-$('#bgm').onclick=function(){if(bg.paused){BG.user=false;BG.want=true;tryPlay()}else{BG.user=true;bg.pause()}};
-function startBgm(){BG.want=true;tryPlay()}
+$('#bgm').onclick=function(){if(bg.paused){BG.user=false;BG.want=true;bg.muted=false;tryPlay()}else{BG.user=true;bg.pause()}};
+function startBgm(){BG.want=true;bg.muted=false;tryPlay()}
+/* autoplay as soon as the page opens; if the browser blocks sound, play muted and unmute on the first tap/key */
+function autoStart(){BG.want=true;bg.muted=false;var p=bg.play();
+  if(p&&p.catch)p.catch(function(){bg.muted=true;var q=bg.play();if(q&&q.catch)q.catch(function(){})})}
+var GE=['pointerup','touchend','mousedown','click','keydown'];
+function onGesture(){if(!BG.user){bg.muted=false;if(bg.paused)tryPlay()}GE.forEach(function(e){document.removeEventListener(e,onGesture,true)})}
+GE.forEach(function(e){document.addEventListener(e,onGesture,true)});
+autoStart();
 
 
 /* smoothness: stop painting the home page behind an open sheet */
